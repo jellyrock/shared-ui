@@ -8,6 +8,8 @@ export interface NavLink {
   href: string;
   /** Optional leading icon keyword. Renderer maps this to an inline SVG. */
   icon?: 'heart';
+  /** Optional analytics event name. Renderer emits it as data-umami-event. */
+  event?: string;
 }
 
 export interface FooterSection {
@@ -28,6 +30,7 @@ export const headerLinks: NavLink[] = [
 export const donateLink: NavLink = {
   text: 'Donate',
   href: 'https://jellyrock.app/donate/',
+  event: 'nav-donate',
 };
 
 export const siteHome: NavLink = {
@@ -59,7 +62,7 @@ export const footerSections: FooterSection[] = [
       { text: 'Source Code', href: 'https://github.com/jellyrock/jellyrock' },
       { text: 'Matrix Chat', href: 'https://matrix.to/#/#jellyrock-app:matrix.org' },
       { text: 'Translate', href: 'https://translate.jellyrock.app' },
-      { text: 'Donate', href: 'https://jellyrock.app/donate/', icon: 'heart' },
+      { text: 'Donate', href: 'https://jellyrock.app/donate/', icon: 'heart', event: 'footer-donate' },
     ],
   },
 ];
@@ -79,7 +82,7 @@ export const socialLinks: NavLink[] = [
 ];
 
 export const siteDescription =
-  'A free, open source Jellyfin client for Roku devices. Forked from the legacy jellyfin-roku app v2.2.5 and developed with a focus on stability, performance, and a great viewing experience. No ads, no tracking, no subscriptions.';
+  'An open source Jellyfin client for Roku devices. Forked from the legacy jellyfin-roku app v2.2.5 and developed with a focus on stability, performance, and a great viewing experience. No ads and no tracking.';
 
 export const licenseFootnote = '';
 

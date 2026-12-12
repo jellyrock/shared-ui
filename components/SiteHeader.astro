@@ -39,7 +39,7 @@ function isCurrent(href: string): boolean {
       <slot name="extra" />
     </div>
 
-    <a class="jr-site-donate" href={resolveHref(donateLink.href, currentOrigin)}>
+    <a class="jr-site-donate" href={resolveHref(donateLink.href, currentOrigin)} data-umami-event={donateLink.event}>
       {donateLink.text}
       <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path
@@ -73,7 +73,12 @@ function isCurrent(href: string): boolean {
       >
         {link.text}
       </a>)}
-      <a class="jr-site-menu-donate" href={resolveHref(donateLink.href, currentOrigin)}>{donateLink.text}</a>
+      <a
+        class="jr-site-menu-donate"
+        href={resolveHref(donateLink.href, currentOrigin)}
+        data-umami-event={donateLink.event}
+        >{donateLink.text}</a
+      >
     </nav>
   </div>
 </header>
