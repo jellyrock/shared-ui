@@ -16,7 +16,7 @@ const currentOrigin = Astro.site?.origin ?? Astro.url.origin;
         <h4>{section.title}</h4>
         <ul>
           {section.links.map((link) => <li>
-            <a class="jr-footer-link" href={resolveHref(link.href, currentOrigin)}>
+            <a class="jr-footer-link" href={resolveHref(link.href, currentOrigin)} data-umami-event={link.event}>
               {link.text}
               {link.icon === 'heart' && <svg
                 class="jr-link-icon"
