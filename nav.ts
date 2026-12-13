@@ -23,6 +23,7 @@ export const headerLinks: NavLink[] = [
   { text: 'Install', href: 'https://jellyrock.app/install/' },
   { text: 'Features', href: 'https://jellyrock.app/features/' },
   { text: 'Screenshots', href: 'https://jellyrock.app/screenshots/' },
+  { text: 'News', href: 'https://jellyrock.app/news/' },
   { text: 'Documentation', href: 'https://docs.jellyrock.app' },
   { text: 'Contact', href: 'https://jellyrock.app/contact/' },
 ];
@@ -46,6 +47,7 @@ export const footerSections: FooterSection[] = [
       { text: 'Install', href: 'https://jellyrock.app/install/' },
       { text: 'Features', href: 'https://jellyrock.app/features/' },
       { text: 'Screenshots', href: 'https://jellyrock.app/screenshots/' },
+      { text: 'News', href: 'https://jellyrock.app/news/' },
       { text: 'Companion plugin', href: 'https://jellyrock.app/companion-plugin/' },
     ],
   },
