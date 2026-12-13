@@ -94,3 +94,27 @@ jobs:
             -f event_type=shared-ui-release \
             -f "client_payload[version]=${VERSION}"
           echo "Sent shared-ui-release ${VERSION} to jellyrock/jellyrock.app"
+
+      # Tell docs too; its shared-ui-bump workflow opens the bump PR with screenshots refreshed,
+      # for review. A token of its own, after the steps above, so a problem here never holds
+      # back jellyrock.app.
+      - name: Generate JellyRock app token for docs
+        id: docs-token
+        if: steps.tag.outputs.version != ''
+        uses: actions/create-github-app-token@f8d387b68d61c58ab83c6c016672934102569859
+        with:
+          app-id: ${{ vars.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          owner: jellyrock
+          repositories: docs
+
+      - name: Notify docs
+        if: steps.tag.outputs.version != ''
+        env:
+          GH_TOKEN: ${{ steps.docs-token.outputs.token }}
+          VERSION: ${{ steps.tag.outputs.version }}
+        run: |
+          gh api repos/jellyrock/docs/dispatches \
+            -f event_type=shared-ui-release \
+            -f "client_payload[version]=${VERSION}"
+          echo "Sent shared-ui-release ${VERSION} to jellyrock/docs"
