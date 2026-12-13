@@ -10,6 +10,9 @@ export interface NavLink {
   icon?: 'heart';
   /** Optional analytics event name. Renderer emits it as data-umami-event. */
   event?: string;
+  /** Optional link relationship. Renderer emits it as rel. 'me' marks a JellyRock profile on
+   * another site: Mastodon reads it to verify that the profile and this site belong together. */
+  rel?: 'me';
 }
 
 export interface FooterSection {
@@ -63,6 +66,8 @@ export const footerSections: FooterSection[] = [
     links: [
       { text: 'Source Code', href: 'https://github.com/jellyrock/jellyrock' },
       { text: 'Matrix Chat', href: 'https://matrix.to/#/#jellyrock-app:matrix.org' },
+      { text: 'Mastodon', href: 'https://techhub.social/@jellyrock', rel: 'me' },
+      { text: 'Bluesky', href: 'https://bsky.app/profile/jellyrock.app' },
       { text: 'Translate', href: 'https://translate.jellyrock.app' },
       { text: 'Donate', href: 'https://jellyrock.app/donate/', icon: 'heart', event: 'footer-donate' },
     ],
@@ -81,6 +86,8 @@ export const utilityLinks: NavLink[] = [
 export const socialLinks: NavLink[] = [
   { text: 'GitHub', href: 'https://github.com/jellyrock/jellyrock' },
   { text: 'Matrix', href: 'https://matrix.to/#/#jellyrock-app:matrix.org' },
+  { text: 'Mastodon', href: 'https://techhub.social/@jellyrock', rel: 'me' },
+  { text: 'Bluesky', href: 'https://bsky.app/profile/jellyrock.app' },
 ];
 
 export const siteDescription =
