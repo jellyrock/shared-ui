@@ -112,5 +112,6 @@ a patch, or a minor when a commit since the last tag is a `feat:`.
   workflow opens the bump PR and auto-merges it when its screenshots match the
   ones this repo's [consumer preview](.github/workflows/consumer-preview.yml)
   approved on the change's PR.
-- **docs** gets a Renovate PR. Patch bumps automerge on green CI; minor bumps
-  wait for review until docs has browser tests.
+- **docs** gets the release automatically too: its `shared-ui-bump` workflow
+  opens the bump PR with its screenshots refreshed, and the PR waits for
+  review.
