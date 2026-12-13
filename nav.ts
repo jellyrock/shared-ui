@@ -81,6 +81,8 @@ export const utilityLinks: NavLink[] = [
 export const socialLinks: NavLink[] = [
   { text: 'GitHub', href: 'https://github.com/jellyrock/jellyrock' },
   { text: 'Matrix', href: 'https://matrix.to/#/#jellyrock-app:matrix.org' },
+  { text: 'Mastodon', href: 'https://techhub.social/@jellyrock' },
+  { text: 'Bluesky', href: 'https://bsky.app/profile/jellyrock.app' },
 ];
 
 export const siteDescription =
